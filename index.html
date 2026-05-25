@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Góc Nhỏ Ký Ức</title>
+  <style>
+    :root {
+      --bg: #fff8e7;
+      --card: #ffffff;
+      --ink: #2d2a26;
+      --muted: #756c61;
+      --line: #eadcc7;
+      --primary: #ff8a3d;
+      --primary-dark: #e86f23;
+      --green: #41b883;
+      --blue: #4d96ff;
+      --pink: #ff6fae;
+      --yellow: #ffd166;
+      --red: #ef476f;
+      --shadow: 0 12px 26px rgba(83, 50, 15, 0.13);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 209, 102, 0.35), transparent 28%),
+        radial-gradient(circle at 90% 12%, rgba(255, 111, 174, 0.23), transparent 24%),
+        radial-gradient(circle at 50% 95%, rgba(65, 184, 131, 0.20), transparent 28%),
+        var(--bg);
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 18px 0 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--yellow));
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: var(--shadow);
+      transform: rotate(-4deg);
+    }
+
+    h1 {
+      margin: 0;
+      line-height: 1.05;
+      font-size: clamp(25px, 4vw, 42px);
+      letter-spacing: -0.8px;
+    }
+
+    .subtitle {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .pill {
+      border: 2px dashed rgba(255, 138, 61, 0.55);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(234, 220, 199, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .photo-card {
+      padding: 16px;
+      position: relative;
+    }
+
+    .event-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .event-name {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .event-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      font-weight: 900;
+      box-shadow: 0 8px 16px rgba(255, 209, 102, 0.32);
+      flex: 0 0 auto;
+    }
+
+    .event-title {
+      font-size: 20px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #f6ead8;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,0.04);
+    }
+
+    .image-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff1da;
+      z-index: 1;
+    }
+
+    .cover {
+      position: absolute;
+      z-index: 3;
+      background:
+        radial-gradient(circle at 18px 18px, rgba(255,255,255,0.22), transparent 20px),
+        linear-gradient(135deg, #ff9f43, #ff6f61);
+      border: 2px solid rgba(255,255,255,0.65);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: clamp(24px, 5vw, 48px);
+      font-weight: 900;
+      text-shadow: 0 3px 0 rgba(0,0,0,0.12);
+      transition: transform 0.42s ease, opacity 0.42s ease;
+    }
+
+    .cover.hidden {
+      transform: scale(0.78) rotate(8deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover.tl { left: 0; top: 0; width: 50%; height: 50%; border-radius: 18px 0 0 0; }
+    .cover.tr { right: 0; top: 0; width: 50%; height: 50%; border-radius: 0 18px 0 0; background: linear-gradient(135deg, #4d96ff, #6c63ff); }
+    .cover.bl { left: 0; bottom: 0; width: 50%; height: 50%; border-radius: 0 0 0 18px; background: linear-gradient(135deg, #41b883, #00b894); }
+    .cover.br { right: 0; bottom: 0; width: 50%; height: 50%; border-radius: 0 0 18px 0; background: linear-gradient(135deg, #ff6fae, #ef476f); }
+
+    .revealed-banner {
+      position: absolute;
+      z-index: 5;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(255, 209, 102, 0.9);
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: clamp(18px, 3vw, 28px);
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .revealed-banner.show {
+      display: block;
+    }
+
+    .side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question-card {
+      padding: 16px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .question-box {
+      background: #fff8ef;
+      border: 2px dashed #edcfaa;
+      border-radius: 18px;
+      padding: 14px;
+      min-height: 104px;
+      display: flex;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .option {
+      border: 2px solid #eadcc7;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: #fff4e9;
+    }
+
+    .option:disabled {
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+
+    .option.correct {
+      border-color: var(--green);
+      background: #e9fff4;
+    }
+
+    .option.wrong {
+      border-color: var(--red);
+      background: #fff0f4;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: #f6f1e9;
+      color: var(--muted);
+      font-weight: 800;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #2d2a26;
+      background: #ffffff;
+      box-shadow: 0 7px 16px rgba(69, 43, 16, 0.09);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: white;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 2px solid #eadcc7;
+    }
+
+    .progress-card {
+      padding: 16px;
+    }
+
+    .progress-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: #fff8ef;
+      border: 1px solid #f0dfc9;
+      font-weight: 800;
+      color: #665c51;
+      font-size: 14px;
+    }
+
+    .progress-item.active {
+      background: #fff0d8;
+      border-color: var(--primary);
+      color: var(--ink);
+    }
+
+    .progress-item.done {
+      background: #eafff4;
+      border-color: rgba(65, 184, 131, 0.5);
+    }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      background: #eadcc7;
+      flex: 0 0 auto;
+    }
+
+    .progress-item.active .dot {
+      background: var(--primary);
+      color: white;
+    }
+
+    .progress-item.done .dot {
+      background: var(--green);
+      color: white;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: #fff8ef;
+      border: 1px solid #f0dfc9;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #2d2a26;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+      max-width: calc(100% - 28px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-5px);
+    }
+
+    .loading {
+      padding: 24px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .error {
+      background: #fff0f4;
+      border: 2px solid #ef476f;
+      color: #7f1632;
+      padding: 16px;
+      border-radius: 18px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .pill {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .event-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🎉</div>
+        <div>
+          <h1 id="gameTitle">Góc nhỏ ký ức</h1>
+          <div class="subtitle" id="gameSubtitle">Trả lời câu hỏi, mở góc ảnh, đoán tên sự kiện!</div>
+        </div>
+      </div>
+      <div class="pill" id="roundText">Đang tải dữ liệu...</div>
+    </header>
+
+    <div id="app" class="loading">Đang mở hộp trò chơi... 🎁</div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DATA_URL = "questions.json";
+    const IMG_FOLDER = "img/";
+
+    let gameData = null;
+    let currentImageIndex = 0;
+    let currentQuestion = null;
+    let questionLocked = false;
+    let usedQuestionIds = new Set();
+    let completedImageIds = new Set();
+    let openedCorners = [];
+    const corners = ["tl", "tr", "bl", "br"];
+
+    const $ = (selector) => document.querySelector(selector);
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch(DATA_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error("Không đọc được questions.json");
+        gameData = await response.json();
+
+        if (!Array.isArray(gameData.images) || gameData.images.length === 0) {
+          throw new Error("questions.json chưa có danh sách images.");
+        }
+
+        if (!Array.isArray(gameData.questions) || gameData.questions.length === 0) {
+          throw new Error("questions.json chưa có ngân hàng questions.");
+        }
+
+        $("#gameTitle").textContent = gameData.gameTitle || "Game Góc Nhỏ Ký Ức";
+        $("#gameSubtitle").textContent = gameData.gameSubtitle || "Trả lời câu hỏi, mở góc ảnh, đoán tên sự kiện!";
+        renderGame();
+        startImage(0);
+      } catch (error) {
+        $("#app").innerHTML = `
+          <div class="error">
+            <strong>Chưa tải được dữ liệu game.</strong><br>
+            Hãy kiểm tra cấu trúc thư mục:<br>
+            <code>game.html</code>, <code>questions.json</code>, <code>img/1.jpg</code>, <code>img/2.jpg</code>...<br><br>
+            Nếu đang mở trực tiếp bằng <code>file://</code>, hãy chạy bằng Live Server trong VS Code hoặc đưa lên GitHub Pages.<br><br>
+            Chi tiết lỗi: ${escapeHtml(error.message)}
+          </div>
+        `;
+      }
+    }
+
+    function renderGame() {
+      $("#app").className = "";
+      $("#app").innerHTML = `
+        <section class="layout">
+          <div class="card photo-card">
+            <div class="event-row">
+              <div class="event-name">
+                <div class="event-badge" id="eventNumber">1</div>
+                <div>
+                  <div class="event-title" id="eventTitle">Sự kiện bí mật</div>
+                  <div class="small-note">MC gọi thành viên đoán miệng sau mỗi lần mở góc</div>
+                </div>
+              </div>
+              <button class="btn-outline" onclick="revealAnswer()">👀 Show ảnh / đáp án</button>
+            </div>
+
+            <div class="image-wrap">
+              <img id="eventImage" alt="Ảnh sự kiện" />
+              <div class="cover tl" data-corner="tl">?</div>
+              <div class="cover tr" data-corner="tr">?</div>
+              <div class="cover bl" data-corner="bl">?</div>
+              <div class="cover br" data-corner="br">?</div>
+              <div class="revealed-banner" id="answerBanner"></div>
+            </div>
+          </div>
+
+          <aside class="side">
+            <div class="card question-card">
+              <h2 class="section-title">🎲 Câu hỏi ngẫu nhiên</h2>
+              <div class="question-box" id="questionBox">Bấm “Câu hỏi tiếp theo” để bắt đầu.</div>
+              <div class="options" id="options"></div>
+
+              <div class="status" id="statusBox">
+                Luật chơi: trả lời đúng mở 1 góc ngẫu nhiên, sau đó MC mời đoán tên sự kiện.
+              </div>
+
+              <div class="actions">
+                <button class="btn-primary" id="nextQuestionBtn" onclick="nextQuestion()">🎯 Câu hỏi tiếp theo</button>
+                <button class="btn-green" onclick="markGuessedCorrect()">✅ Đoán đúng</button>
+                <button class="btn-blue" onclick="nextImage()">➡️ Ảnh tiếp theo</button>
+                <button class="btn-yellow" onclick="resetGame()">🔄 Chơi lại từ đầu</button>
+              </div>
+            </div>
+
+            <div class="card progress-card">
+              <h2 class="section-title">🧭 Tiến độ</h2>
+              <div class="progress-list" id="progressList"></div>
+
+              <div class="stats">
+                <div class="stat">
+                  <strong id="openedCount">0/4</strong>
+                  <span>Góc đã mở</span>
+                </div>
+                <div class="stat">
+                  <strong id="usedCount">0</strong>
+                  <span>Câu đã hỏi</span>
+                </div>
+                <div class="stat">
+                  <strong id="leftCount">0</strong>
+                  <span>Câu còn lại</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      `;
+    }
+
+    function startImage(index) {
+      currentImageIndex = Math.max(0, Math.min(index, gameData.images.length - 1));
+      currentQuestion = null;
+      questionLocked = false;
+      openedCorners = [];
+
+      const image = gameData.images[currentImageIndex];
+      $("#eventNumber").textContent = currentImageIndex + 1;
+      $("#eventTitle").textContent = `Ảnh ${currentImageIndex + 1}: Sự kiện bí mật`;
+      $("#eventImage").src = IMG_FOLDER + image.file;
+      $("#answerBanner").classList.remove("show");
+      $("#answerBanner").textContent = "";
+
+      document.querySelectorAll(".cover").forEach(cover => {
+        cover.classList.remove("hidden");
+      });
+
+      $("#questionBox").textContent = "Bấm “Câu hỏi tiếp theo” để lấy câu hỏi từ ngân hàng chung.";
+      $("#options").innerHTML = "";
+      $("#statusBox").textContent = "Câu hỏi đã hỏi sẽ không bị lặp lại trong lượt chơi này.";
+      updateRoundText();
+      updateProgress();
+    }
+
+    function updateRoundText() {
+      $("#roundText").textContent = `Ảnh ${currentImageIndex + 1}/${gameData.images.length} • Câu hỏi không trùng`;
+    }
+
+    function updateProgress() {
+      const progressList = $("#progressList");
+      progressList.innerHTML = gameData.images.map((img, index) => {
+        const isActive = index === currentImageIndex;
+        const isDone = completedImageIds.has(img.id);
+        return `
+          <div class="progress-item ${isActive ? "active" : ""} ${isDone ? "done" : ""}">
+            <div class="dot">${isDone ? "✓" : index + 1}</div>
+            <div>${isDone ? escapeHtml(img.answer) : "Sự kiện bí mật"}</div>
+          </div>
+        `;
+      }).join("");
+
+      $("#openedCount").textContent = `${openedCorners.length}/4`;
+      $("#usedCount").textContent = usedQuestionIds.size;
+      $("#leftCount").textContent = Math.max(0, gameData.questions.length - usedQuestionIds.size);
+    }
+
+    function getUnusedQuestions() {
+      return gameData.questions.filter(q => !usedQuestionIds.has(q.id));
+    }
+
+    function nextQuestion() {
+      if (openedCorners.length >= 4) {
+        $("#statusBox").textContent = "Ảnh đã mở đủ 4 góc rồi. MC có thể cho đoán hoặc bấm “Show ảnh / đáp án”.";
+        showToast("Ảnh này đã mở đủ 4 góc!");
+        return;
+      }
+
+      const unused = getUnusedQuestions();
+      if (unused.length === 0) {
+        $("#questionBox").textContent = "Đã hết câu hỏi trong ngân hàng.";
+        $("#options").innerHTML = "";
+        $("#statusBox").textContent = "Không còn câu hỏi chưa dùng. Hãy thêm câu hỏi vào questions.json hoặc bấm chơi lại.";
+        updateProgress();
+        return;
+      }
+
+      currentQuestion = shuffle(unused)[0];
+      usedQuestionIds.add(currentQuestion.id);
+      questionLocked = false;
+
+      $("#questionBox").textContent = currentQuestion.question;
+      $("#statusBox").textContent = "Người chơi chọn đáp án A/B/C/D. Nếu có thành viên đoán được sự kiện ngay lúc này thì MC có thể bấm “Đoán đúng” luôn.";
+      $("#options").innerHTML = ["A", "B", "C", "D"].map(key => `
+        <button class="option" onclick="chooseAnswer('${key}', this)">
+          ${key}. ${escapeHtml(currentQuestion.options?.[key] || "")}
+        </button>
+      `).join("");
+
+      updateProgress();
+    }
+
+    function chooseAnswer(choice, button) {
+      if (!currentQuestion || questionLocked) return;
+
+      questionLocked = true;
+      const correct = currentQuestion.answer;
+      const optionButtons = document.querySelectorAll(".option");
+
+      optionButtons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent.trim().startsWith(correct + ".")) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (choice === correct) {
+        button.classList.add("correct");
+        openRandomCorner();
+        $("#statusBox").textContent = "Chính xác! Đã mở 1 góc. MC có thể bấm “Đoán đúng” nếu có thành viên đoán đúng tên sự kiện. Nếu chưa ai đoán đúng thì bấm câu hỏi tiếp theo.";
+      } else {
+        button.classList.add("wrong");
+          $("#statusBox").textContent = `Chưa đúng! Đáp án đúng là ${correct}. Không được bấm “Đoán đúng”. Hãy bấm câu hỏi tiếp theo để tiếp tục.`;
+      }
+
+      updateProgress();
+    }
+
+    function openRandomCorner() {
+      const available = corners.filter(c => !openedCorners.includes(c));
+      if (available.length === 0) return;
+
+      const picked = shuffle(available)[0];
+      openedCorners.push(picked);
+      document.querySelector(`.cover.${picked}`).classList.add("hidden");
+
+      if (openedCorners.length >= 4) {
+        $("#statusBox").textContent = "Đã mở đủ 4 góc! MC mời cả khán phòng đoán tên sự kiện.";
+      }
+    }
+
+    function revealAnswer() {
+      const image = gameData.images[currentImageIndex];
+      corners.forEach(c => {
+        if (!openedCorners.includes(c)) openedCorners.push(c);
+        document.querySelector(`.cover.${c}`).classList.add("hidden");
+      });
+
+      $("#answerBanner").textContent = image.answer;
+      $("#answerBanner").classList.add("show");
+      $("#eventTitle").textContent = image.answer;
+      completedImageIds.add(image.id);
+      $("#statusBox").textContent = "Đã show toàn bộ ảnh và đáp án. Có thể chuyển sang ảnh tiếp theo.";
+      updateProgress();
+    }
+
+    function markGuessedCorrect() {
+      revealAnswer();
+      showToast("Đã ghi nhận đoán đúng!");
+    }
+
+    function nextImage() {
+      if (currentImageIndex >= gameData.images.length - 1) {
+        showToast("Đã tới ảnh cuối cùng rồi!");
+        $("#statusBox").textContent = "Bạn đã ở ảnh cuối cùng. Có thể bấm chơi lại từ đầu.";
+        return;
+      }
+      startImage(currentImageIndex + 1);
+      showToast("Sang ảnh tiếp theo!");
+    }
+
+    function resetGame() {
+      if (!confirm("Chơi lại từ đầu? Danh sách câu đã hỏi và các góc đã mở sẽ được reset.")) return;
+      currentImageIndex = 0;
+      usedQuestionIds = new Set();
+      completedImageIds = new Set();
+      startImage(0);
+      showToast("Đã reset game!");
+    }
+
+    window.addEventListener("DOMContentLoaded", loadData);
+  </script>
+</body>
+</html>

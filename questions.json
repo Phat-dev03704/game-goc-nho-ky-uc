@@ -1,0 +1,335 @@
+{
+  "gameTitle": "Game Góc Nhỏ Ký Ức",
+  "gameSubtitle": "Trả lời câu hỏi, mở góc ảnh, đoán tên sự kiện!",
+
+  "images": [
+    {
+      "id": "sk01",
+      "file": "su-kien-01.jpg",
+      "answer": "Sinh nhật CLB",
+      "note": "Ảnh sinh nhật"
+    }
+  ],
+
+  "questions": [
+  {
+    "id": "q001",
+    "question": "Điều nào nguy hiểm hơn việc thiếu ngân sách trong một CLB thiện nguyện?",
+    "options": {
+      "A": "Thiếu poster đẹp",
+      "B": "Thiếu người chụp ảnh",
+      "C": "Mất sự tin tưởng giữa các thành viên",
+      "D": "Thiếu quà tặng"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "q002",
+    "question": "Khi một chương trình được khen rất vui nhưng ban tổ chức lại thấy chưa thành công, lý do hợp lý nhất là gì?",
+    "options": {
+      "A": "Chưa đủ đông người",
+      "B": "Chưa đạt mục tiêu giá trị mong muốn",
+      "C": "Thiếu phần thưởng",
+      "D": "Không có khách mời"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q003",
+    "question": "Một leader giỏi thường được nhận ra qua điều gì nhiều nhất?",
+    "options": {
+      "A": "Nói hay trước đám đông",
+      "B": "Là người bận nhất",
+      "C": "Khi nhóm vẫn vận hành tốt dù leader không xuất hiện liên tục",
+      "D": "Có nhiều ý tưởng"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "q004",
+    "question": "Điều nào khiến teamwork thất bại dù mọi người đều chăm chỉ?",
+    "options": {
+      "A": "Thiếu thời gian",
+      "B": "Thiếu giao tiếp và định hướng chung",
+      "C": "Thiếu trò chơi",
+      "D": "Có quá nhiều thành viên"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q005",
+    "question": "Nếu một thành viên luôn hoàn thành việc đúng hạn nhưng dần ít tham gia hơn, điều nào đáng lo nhất?",
+    "options": {
+      "A": "Bạn ấy bận học",
+      "B": "Bạn ấy mất kết nối với CLB",
+      "C": "Bạn ấy không thích teamwork",
+      "D": "Bạn ấy muốn nghỉ"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q006",
+    "question": "Một chương trình thiện nguyện dễ trở nên diễn nhất khi nào?",
+    "options": {
+      "A": "Có nhiều ảnh",
+      "B": "Chỉ tập trung tạo hình ảnh thay vì giá trị thực tế",
+      "C": "Có quá nhiều khách mời",
+      "D": "Có nhiều thành viên mới"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q007",
+    "question": "Điều nào phản ánh sự trưởng thành nhất của một CLB?",
+    "options": {
+      "A": "Có nhiều followers",
+      "B": "Có khả năng tự nhìn ra vấn đề và cải thiện",
+      "C": "Có nhiều tài trợ",
+      "D": "Có nhiều hoạt động"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q008",
+    "question": "Trong hoạt động cộng đồng, điều nào khó tạo ra nhất?",
+    "options": {
+      "A": "Tiền",
+      "B": "Sự viral",
+      "C": "Niềm tin lâu dài",
+      "D": "Nhân lực"
+    },
+    "answer": "C"
+  },
+  {
+    "id": "q009",
+    "question": "Nếu một chương trình gặp sự cố nhưng người tham gia vẫn hài lòng, điều đó cho thấy điều gì?",
+    "options": {
+      "A": "Người tham gia dễ tính",
+      "B": "Ban tổ chức xử lý tình huống tốt",
+      "C": "Chương trình may mắn",
+      "D": "MC giỏi"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q010",
+    "question": "Một thành viên luôn hoàn thành công việc nhưng ít tương tác với nhóm. Điều nào đáng lo nhất về lâu dài?",
+    "options": {
+      "A": "Bạn ấy ít nói",
+      "B": "Bạn ấy không hòa nhập và dễ rời nhóm âm thầm",
+      "C": "Bạn ấy không thích hoạt động",
+      "D": "Bạn ấy không muốn làm leader"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q011",
+    "question": "Một chương trình có thể thất bại dù mọi thứ diễn ra đúng kế hoạch khi nào?",
+    "options": {
+      "A": "Ít người tham gia",
+      "B": "Không tạo được giá trị hoặc cảm xúc cho người tham gia",
+      "C": "Không có trò chơi",
+      "D": "Thiếu khách mời"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q012",
+    "question": "Điều nào thường khiến thành viên cảm thấy áp lực nhất nhưng khó nói ra?",
+    "options": {
+      "A": "Deadline",
+      "B": "Cảm giác đóng góp của mình không có ý nghĩa",
+      "C": "Thiếu đồ ăn",
+      "D": "Đi họp nhiều"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q013",
+    "question": "Một CLB bắt đầu mất kết nối nội bộ khi nào?",
+    "options": {
+      "A": "Có quá nhiều thành viên mới",
+      "B": "Thành viên ngừng chủ động chia sẻ suy nghĩ",
+      "C": "Có ít hoạt động",
+      "D": "Không có workshop"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q014",
+    "question": "Điều nào nguy hiểm hơn một leader thiếu kỹ năng?",
+    "options": {
+      "A": "Leader quá nghiêm",
+      "B": "Leader không tạo được sự tin tưởng",
+      "C": "Leader ít nói",
+      "D": "Leader bận học"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q015",
+    "question": "Một chương trình có truyền thông rất mạnh nhưng trải nghiệm thực tế kém sẽ dễ dẫn đến điều gì?",
+    "options": {
+      "A": "Nổi tiếng nhanh hơn",
+      "B": "Người tham gia mất niềm tin vào CLB",
+      "C": "Có thêm tài trợ",
+      "D": "Thu hút nhiều thành viên mới"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q016",
+    "question": "Trong teamwork, điều nào dễ gây hiểu lầm nhất?",
+    "options": {
+      "A": "Thiếu thời gian",
+      "B": "Mọi người nghĩ người khác tự hiểu ý mình",
+      "C": "Thiếu nhân lực",
+      "D": "Có quá nhiều leader"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q017",
+    "question": "Một CLB dễ bị đứng yên khi nào?",
+    "options": {
+      "A": "Có ít ngân sách",
+      "B": "Chỉ lặp lại hoạt động cũ mà không nhìn lại giá trị thực tế",
+      "C": "Có nhiều thành viên",
+      "D": "Không có trò chơi"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q018",
+    "question": "Điều nào thể hiện sự trưởng thành nhất của một thành viên?",
+    "options": {
+      "A": "Tham gia nhiều hoạt động",
+      "B": "Chủ động hỗ trợ mà không cần được nhắc",
+      "C": "Nói chuyện nhiều trong họp",
+      "D": "Có nhiều bạn bè trong CLB"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q019",
+    "question": "Nếu một chương trình rất vui nhưng ban tổ chức kiệt sức sau đó, vấn đề lớn nhất thường là gì?",
+    "options": {
+      "A": "Thiếu MC",
+      "B": "Phân chia công việc chưa hợp lý",
+      "C": "Thiếu kinh phí",
+      "D": "Thiếu người chụp ảnh"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q020",
+    "question": "Một CLB mạnh thường không phụ thuộc nhiều vào điều gì?",
+    "options": {
+      "A": "Tinh thần teamwork",
+      "B": "Một cá nhân nổi bật duy nhất",
+      "C": "Sự kết nối giữa thành viên",
+      "D": "Kế hoạch rõ ràng"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q021",
+    "question": "Điều nào dễ làm giảm chất lượng góp ý trong CLB?",
+    "options": {
+      "A": "Thiếu thời gian",
+      "B": "Mọi người sợ bị đánh giá khi nói thật",
+      "C": "Ít cuộc họp",
+      "D": "Không có leader"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q022",
+    "question": "Một leader tốt thường ưu tiên điều gì trước tiên khi có mâu thuẫn?",
+    "options": {
+      "A": "Tìm ai đúng ai sai",
+      "B": "Giữ mục tiêu chung và cảm xúc đội nhóm",
+      "C": "Kết thúc tranh luận thật nhanh",
+      "D": "Giữ hình ảnh leader"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q023",
+    "question": "Một CLB thiện nguyện dễ đánh mất giá trị ban đầu nhất khi nào?",
+    "options": {
+      "A": "Có nhiều dự án",
+      "B": "Hoạt động chỉ để duy trì hình ảnh",
+      "C": "Có ít người tham gia",
+      "D": "Không có tài trợ"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q024",
+    "question": "Điều nào phản ánh sự tin tưởng thật sự trong teamwork?",
+    "options": {
+      "A": "Không ai tranh luận",
+      "B": "Mọi người dám góp ý thẳng nhưng vẫn tôn trọng nhau",
+      "C": "Có nhiều leader",
+      "D": "Hoàn thành việc nhanh"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q025",
+    "question": "Một chương trình được chuẩn bị kỹ nhưng vẫn thất bại có thể vì lý do nào?",
+    "options": {
+      "A": "Thiếu banner",
+      "B": "Không hiểu đúng nhu cầu người tham gia hoặc cộng đồng",
+      "C": "Thiếu trò chơi",
+      "D": "Có quá nhiều thành viên"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q026",
+    "question": "Điều nào khó xây dựng nhất trong một CLB nhưng lại quyết định việc giữ chân thành viên?",
+    "options": {
+      "A": "Nội quy",
+      "B": "Cảm giác thuộc về tập thể",
+      "C": "Đồng phục",
+      "D": "Truyền thông"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q027",
+    "question": "Một thành viên im lặng chưa chắc là người ít đóng góp vì điều gì?",
+    "options": {
+      "A": "Họ ít xuất hiện",
+      "B": "Họ có thể hỗ trợ bằng hành động thay vì lời nói",
+      "C": "Họ không thích CLB",
+      "D": "Họ không có ý tưởng"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q028",
+    "question": "Điều nào khiến một chương trình trở nên đáng nhớ lâu dài nhất?",
+    "options": {
+      "A": "Quà tặng",
+      "B": "Cảm xúc và sự kết nối tạo ra cho người tham gia",
+      "C": "Địa điểm đẹp",
+      "D": "Nhiều hoạt động"
+    },
+    "answer": "B"
+  },
+  {
+    "id": "q029",
+    "question": "Một CLB thật sự thành công khi nào?",
+    "options": {
+      "A": "Có nhiều followers",
+      "B": "Có nhiều tài trợ",
+      "C": "Khi thành viên trưởng thành hơn sau thời gian tham gia",
+      "D": "Có nhiều hoạt động nhất"
+    },
+    "answer": "C"
+  }
+]
+}

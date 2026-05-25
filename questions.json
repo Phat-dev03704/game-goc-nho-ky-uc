@@ -3,13 +3,47 @@
   "gameSubtitle": "Trả lời câu hỏi, mở góc ảnh, đoán tên sự kiện!",
 
   "images": [
-    {
-      "id": "sk01",
-      "file": "su-kien-01.jpg",
-      "answer": "Sinh nhật CLB",
-      "note": "Ảnh sinh nhật"
-    }
-  ],
+  {
+    "id": "img01",
+    "file": "1.jpg",
+    "answer": "SIU CLUB'S DAY"
+  },
+  {
+    "id": "img02",
+    "file": "2.jpg",
+    "answer": "THPT THANH ĐA"
+  },
+  {
+    "id": "img03",
+    "file": "3.jpg",
+    "answer": "Ngày hội Halloween"
+  },
+  {
+    "id": "img04",
+    "file": "4.jpg",
+    "answer": "Gian hàng nhân ái"
+  },
+  {
+    "id": "img05",
+    "file": "5.jpg",
+    "answer": "Thăm nhà nuôi trẻ Diệu Giác"
+  },
+  {
+    "id": "img06",
+    "file": "6.jpg",
+    "answer": "HÀNH TRÌNH 12 TIẾNG SỐNG CHẬM tại Chùa Đồng Tâm"
+  },
+  {
+    "id": "img07",
+    "file": "7.jpg",
+    "answer": "MANG NẮNG TỚI NGƯỜI tại Chùa Lâm Quang"
+  },
+  {
+    "id": "img08",
+    "file": "8.jpg",
+    "answer": "Hành Trình Yêu Thương - Mỹ Thạnh"
+  }
+],
 
   "questions": [
   {
